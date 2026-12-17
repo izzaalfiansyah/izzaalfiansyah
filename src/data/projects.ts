@@ -12,12 +12,19 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "smart-excerises",
+    title: "Excerises",
+    description: "Excerises uses machine learning to predict your fitness level and generate personalized training recommendations, so every workout moves you forward, safely and efficiently. From accurate ML predictions to adaptive training plans, Excerises covers the full journey from assessment to achievement.",
+    images: ['/projects/excerises.png', '/projects/excerises2.png', '/projects/excerises3.png'],
+    tags: ["AI", "LLM", "Full Stack", 'Next.js', 'FastAPI']
+  },
+  {
     slug: "talent-management-analysis",
     title: "Talent Management Analysis",
     description:
       "Intelligent analytical feature developed using a LLM with a Retrieval-Augmented Generation (RAG) approach to analyze data stored in the Human Resources system.",
     images: ["/projects/hris-ai.jpg"],
-    tags: ["AI", "LLM", "RAG", "Full Stack"],
+    tags: ["AI", "LLM", "RAG", "Full Stack", 'Langchain', 'FastAPI'],
   },
   {
     slug: "human-resources",
