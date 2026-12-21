@@ -68,7 +68,6 @@ body {
   }
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -84,4 +83,26 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-primary);
+}
+
+.swiper {
+  --swiper-theme-color: #2fcafb;
+  --swiper-pagination-bullet-inactive-color: #888888;
+  --swiper-navigation-size: 28px;
+}
+
+.swiper-button-prev, .swiper-button-next {
+  @apply rounded-full bg-gray-600/20 transition hover:bg-gray-600/50 backdrop-blur-xl size-8! flex items-center justify-center;
+}
+
+.swiper-button-prev {
+  @apply translate-x-1;
+}
+
+.swiper-button-next {
+  @apply -translate-x-1;
+}
+
+.swiper-button-prev svg, .swiper-button-next svg {
+  @apply size-4!;
 }
