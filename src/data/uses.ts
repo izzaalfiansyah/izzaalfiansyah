@@ -36,14 +36,14 @@ export const usesCategories: UsesCategory[] = [
         url: "https://neovim.io/",
       },
       {
-        name: "Kitty",
-        description: "The fast, feature-rich, GPU based terminal emulator.",
+        name: "Herdr",
+        description: "Someone imagined it, their agent built it, and they shared it.",
         url: "https://sw.kovidgoyal.net/kitty/",
       },
       {
-        name: "Iosevka",
+        name: "Jetbrains Mono",
         description:
-          "I was using Fira code before. But now, I feel comfortable with Iosevka fonts for coding.",
+          "A typeface made for the specific needs of developers.",
         url: "https://github.com/be5invis/Iosevka",
       },
       {
