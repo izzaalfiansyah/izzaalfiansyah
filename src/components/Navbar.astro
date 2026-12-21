@@ -1,5 +1,6 @@
 ---
 import ThemeToggler from "./ThemeToggler.astro"
+import { MenuIcon, XIcon } from "@lucide/astro"
 
 interface Path {
   name: string
@@ -17,7 +18,7 @@ const currentPath = Astro.url.pathname
 ---
 
 <nav
-  class="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-sm"
+  class="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-sm navbar"
 >
   <div class="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
     <a
@@ -27,7 +28,6 @@ const currentPath = Astro.url.pathname
       izzaalfiansyah
     </a>
 
-    <!-- Desktop nav -->
     <div class="hidden md:flex items-center gap-1">
       {
         paths.map((p) => (
@@ -48,54 +48,22 @@ const currentPath = Astro.url.pathname
       <ThemeToggler />
     </div>
 
-    <!-- Mobile / iPad right side -->
     <div class="flex md:hidden items-center gap-2">
-      <!-- Hamburger button -->
+      <ThemeToggler />
+
       <button
-        id="mobile-menu-toggle"
         aria-label="Toggle menu"
         aria-expanded="false"
-        class="rounded-md p-2 text-foreground/60 hover:text-foreground hover:bg-accent transition-colors"
+        class="rounded-md p-2 text-foreground/60 hover:text-foreground hover:bg-accent transition-colors mobile-menu-toggle"
       >
-        <!-- Icon: hamburger -->
-        <svg
-          id="icon-menu"
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-5 w-5"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M4 6h16M4 12h16M4 18h16"></path>
-        </svg>
-
-        <!-- Icon: close -->
-        <svg
-          id="icon-close"
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-5 w-5 hidden"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M6 18L18 6M6 6l12 12"></path>
-        </svg>
+        <MenuIcon class="size-5 icon-menu" />
+        <XIcon class="size-5 icon-close hidden" />
       </button>
     </div>
   </div>
 
-  <!-- Mobile dropdown menu -->
   <div
-    id="mobile-menu"
-    class="hidden md:hidden border-t bg-background/95 backdrop-blur-sm"
+    class="origin-top scale-y-0 border-t bg-background/95 backdrop-blur-sm absolute bottom-0 left-0 right-0 translate-y-full mobile-menu"
   >
     <div class="mx-auto max-w-4xl flex flex-col px-6 py-3 gap-1">
       {
@@ -113,41 +81,36 @@ const currentPath = Astro.url.pathname
           </a>
         ))
       }
-      <ThemeToggler />
     </div>
   </div>
 </nav>
 
 <script>
-  const toggle = document.getElementById("mobile-menu-toggle")
-  const menu = document.getElementById("mobile-menu")
-  const iconMenu = document.getElementById("icon-menu")
-  const iconClose = document.getElementById("icon-close")
+  function setupElement() {
+    const menuToggles = document.querySelectorAll(".mobile-menu-toggle")
+    menuToggles.forEach((el) => {
+      el.addEventListener("click", toggleMenu(el))
+    })
+  }
 
-  toggle?.addEventListener("click", () => {
-    const isOpen = !menu?.classList.contains("hidden")
+  function toggleMenu(el: Element) {
+    return (e: Event) => {
+      e.preventDefault()
+      const navbar = el.closest(".navbar")
+      const isOpen = el.ariaExpanded == "true"
+      const menu = navbar?.querySelector(".mobile-menu")
 
-    if (isOpen) {
-      menu?.classList.add("hidden")
-      iconMenu?.classList.remove("hidden")
-      iconClose?.classList.add("hidden")
-      toggle.setAttribute("aria-expanded", "false")
-    } else {
-      menu?.classList.remove("hidden")
-      iconMenu?.classList.add("hidden")
-      iconClose?.classList.remove("hidden")
-      toggle.setAttribute("aria-expanded", "true")
+      el.ariaExpanded = isOpen ? "false" : "true"
+      el.querySelector(".icon-menu")?.classList.toggle("hidden", !isOpen)
+      el.querySelector(".icon-close")?.classList.toggle("hidden", isOpen)
+      menu?.classList.toggle("scale-y-100!", !isOpen)
     }
-  })
+  }
 
-  // Tutup menu saat klik di luar navbar
-  document.addEventListener("click", (e) => {
-    const nav = document.querySelector("nav")
-    if (!nav?.contains(e.target as Node)) {
-      menu?.classList.add("hidden")
-      iconMenu?.classList.remove("hidden")
-      iconClose?.classList.add("hidden")
-      toggle?.setAttribute("aria-expanded", "false")
-    }
-  })
+  function init() {
+    setupElement()
+  }
+
+  init()
+  document.addEventListener("astro:after-swap", init)
 </script>
