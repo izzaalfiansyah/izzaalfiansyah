@@ -3,9 +3,8 @@ import { MonitorIcon, SunIcon, MoonIcon } from "@lucide/astro"
 ---
 
 <button
-  id="theme-toggle"
   aria-label="Toggle theme"
-  class="hover:text-foreground ml-2 cursor-pointer rounded-md p-1.5 text-foreground/60 transition-colors hover:bg-foreground/10"
+  class="hover:text-foreground ml-2 cursor-pointer rounded-md p-1.5 text-foreground/60 transition-colors hover:bg-foreground/10 theme-toggler"
 >
   <MonitorIcon class="size-4 theme-system hidden" />
   <SunIcon class="size-4 theme-light hidden" />
@@ -14,8 +13,11 @@ import { MonitorIcon, SunIcon, MoonIcon } from "@lucide/astro"
 
 <script>
   function setupElement() {
-    const btn = document.getElementById("theme-toggle")
-    btn?.addEventListener("click", changeNextTheme)
+    const togglers = document.querySelectorAll(".theme-toggler")
+
+    togglers.forEach((toggler) => {
+      toggler.addEventListener("click", changeNextTheme)
+    })
   }
 
   function applyTheme() {
@@ -26,15 +28,16 @@ import { MonitorIcon, SunIcon, MoonIcon } from "@lucide/astro"
         window.matchMedia("(prefers-color-scheme: dark)").matches)
 
     ;["system", "light", "dark"].forEach((t) => {
-      document
-        .querySelector(`.theme-${t}`)
-        ?.classList.toggle("hidden", theme != t)
+      document.querySelectorAll(`.theme-${t}`).forEach((el) => {
+        el.classList.toggle("hidden", theme !== t)
+      })
     })
 
     document.documentElement.classList.toggle("dark", isDark)
   }
 
   function changeNextTheme() {
+    console.log("testing")
     const theme = localStorage.getItem("theme") || "system"
     const next = { system: "light", light: "dark", dark: "system" }[theme]
 
